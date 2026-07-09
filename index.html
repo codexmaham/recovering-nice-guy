@@ -1,0 +1,1017 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Recovering Nice Guy — Kieren Brown</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,600&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Tokens ──────────────────────────────── */
+    :root {
+      --cream:   #F6F2EB;
+      --cream-2: #EDE8DF;
+      --white:   #FFFFFF;
+      --ink:     #18140D;
+      --ink-2:   #3D3830;
+      --muted:   #6B6255;
+      --border:  #DDD7CC;
+      --accent:  #B8540A;     /* burnt amber */
+      --accent-2:#8B1A2E;     /* deep burgundy */
+      --ok:      #2A8A5C;
+      --no:      #9B2335;
+      --shadow-sm: 0 2px 8px rgba(24,20,13,.07);
+      --shadow-md: 0 8px 28px rgba(24,20,13,.09);
+      --shadow-lg: 0 20px 52px rgba(24,20,13,.12);
+    }
+
+    /* ── Reset ───────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a   { text-decoration: none; color: inherit; }
+
+    /* ── Layout ──────────────────────────────── */
+    .wrap        { width: min(1160px, 92%); margin: 0 auto; }
+    .wrap-narrow { width: min(800px,  92%); margin: 0 auto; }
+    .sec         { padding: 100px 0; }
+    .sec-white   { background: var(--white); }
+    .sec-cream   { background: var(--cream); }
+    .sec-cream-2 { background: var(--cream-2); }
+    .sec-ink     { background: var(--ink); }
+
+    /* ── Nav ─────────────────────────────────── */
+    .nav {
+      position: sticky; top: 0; z-index: 200;
+      background: var(--ink);
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+    .nav-inner {
+      height: 60px; display: flex;
+      align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .nav-brand {
+      display: flex; align-items: center; gap: 10px;
+      font-size: .75rem; font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase; color: #fff;
+    }
+    .nav-rule { width: 24px; height: 1px; background: var(--accent); }
+    .nav-right { display: flex; align-items: center; gap: 16px; }
+    .nav-label { font-size: .72rem; color: rgba(255,255,255,.4); letter-spacing: .06em; text-transform: uppercase; }
+    .nav-cta {
+      background: var(--accent); color: #fff;
+      font-size: .78rem; font-weight: 700;
+      padding: 8px 16px; border-radius: 4px;
+      letter-spacing: .03em;
+      transition: opacity .18s;
+    }
+    .nav-cta:hover { opacity: .88; }
+
+    /* ── Buttons ─────────────────────────────── */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: Inter, sans-serif; font-weight: 700;
+      border: none; cursor: pointer;
+      transition: opacity .18s, transform .18s;
+      letter-spacing: .01em;
+    }
+    .btn:hover { opacity: .9; transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--accent); color: #fff;
+      padding: 14px 28px; border-radius: 4px;
+      font-size: .95rem;
+      box-shadow: 0 6px 20px rgba(184,84,10,.25);
+    }
+    .btn-primary:hover { box-shadow: 0 10px 28px rgba(184,84,10,.3); }
+    .btn-secondary {
+      background: transparent; color: var(--ink);
+      padding: 13px 24px; border-radius: 4px;
+      border: 1.5px solid var(--border);
+      font-size: .92rem;
+    }
+    .btn-ghost-w {
+      background: transparent; color: rgba(255,255,255,.72);
+      padding: 13px 22px; border-radius: 4px;
+      border: 1px solid rgba(255,255,255,.2);
+      font-size: .88rem; font-weight: 600;
+    }
+
+    /* ── Label / eyebrow ─────────────────────── */
+    .label {
+      font-size: .7rem; font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase;
+    }
+    .label-amber  { color: var(--accent); }
+    .label-burg   { color: var(--accent-2); }
+    .label-muted  { color: var(--muted); }
+    .label-white  { color: rgba(255,255,255,.45); }
+
+    /* ── Section head ────────────────────────── */
+    .sh { margin-bottom: 56px; }
+    .sh h2 {
+      font-size: clamp(2rem, 3.2vw, 3.2rem);
+      font-weight: 800; line-height: 1.14; color: var(--ink);
+      margin-top: 10px;
+    }
+    .sh h2.w { color: #fff; }
+    .sh-desc { color: var(--muted); font-size: 1rem; margin-top: 12px; max-width: 58ch; }
+    .sh-desc.w { color: rgba(255,255,255,.5); }
+    .center { text-align: center; }
+    .center .sh-desc { margin-left: auto; margin-right: auto; }
+
+    /* ── Horizontal rule ─────────────────────── */
+    .rule { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+    .rule-dark { border-top-color: rgba(255,255,255,.08); }
+    .rule-accent { border-top: 2px solid var(--accent); width: 48px; margin: 0 0 28px; }
+
+    /* ── HERO ────────────────────────────────── */
+    .hero {
+      background: var(--ink);
+      padding: 0;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 440px;
+      min-height: 92vh;
+    }
+    .hero-left {
+      padding: 80px 80px 80px 0;
+      display: flex; flex-direction: column; justify-content: center;
+      border-right: 1px solid rgba(255,255,255,.07);
+    }
+    .hero-kicker {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 28px;
+    }
+    .hero-kicker-line { width: 32px; height: 1px; background: var(--accent); }
+    .hero h1 {
+      font-size: clamp(2.4rem, 4.2vw, 4.2rem);
+      font-weight: 900; line-height: 1.08;
+      color: #fff; letter-spacing: -.01em;
+    }
+    .hero-body {
+      margin-top: 28px; display: grid; gap: 8px;
+    }
+    .hero-body p { font-size: 1.05rem; color: rgba(255,255,255,.55); }
+    .hero-body p.em { color: rgba(255,255,255,.85); font-style: italic; }
+    .hero-callout {
+      margin-top: 28px;
+      border-left: 3px solid var(--accent);
+      padding: 18px 20px;
+      background: rgba(255,255,255,.04);
+      border-radius: 0 6px 6px 0;
+    }
+    .hero-callout p { color: rgba(255,255,255,.5); font-size: .95rem; line-height: 1.7; }
+    .hero-callout strong { color: rgba(255,255,255,.9); }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .hero-meta {
+      display: flex; align-items: center; gap: 12px;
+      margin-top: 24px; padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,.07);
+    }
+    .hero-meta p { font-size: .8rem; color: rgba(255,255,255,.35); }
+    .hero-meta strong { color: rgba(255,255,255,.65); }
+
+    /* Hero photo side */
+    .hero-right {
+      position: relative; overflow: hidden;
+    }
+    .hero-right img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center top;
+    }
+    .hero-right-veil {
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, var(--ink) 0%, rgba(24,20,13,0) 35%),
+                  linear-gradient(to top, var(--ink) 0%, rgba(24,20,13,0) 30%);
+    }
+    .hero-badge {
+      position: absolute; z-index: 5;
+      background: rgba(24,20,13,.82);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 6px; padding: 10px 14px;
+      backdrop-filter: blur(6px);
+    }
+    .hero-badge--bl { bottom: 28px; left: 20px; right: 20px; }
+    .hero-badge p  { font-size: .78rem; color: rgba(255,255,255,.45); margin-top: 3px; }
+    .hero-badge strong { font-size: .88rem; color: #fff; display: block; }
+
+    /* ── Stat strip ──────────────────────────── */
+    .stat-strip {
+      background: var(--ink-2);
+      border-top: 1px solid rgba(255,255,255,.06);
+    }
+    .stat-strip-inner {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .stat-cell {
+      padding: 28px 24px; text-align: center;
+      border-right: 1px solid rgba(255,255,255,.06);
+    }
+    .stat-cell:last-child { border-right: none; }
+    .stat-cell__num {
+      font-size: 2rem; font-weight: 800; color: #fff;
+      letter-spacing: -.02em;
+    }
+    .stat-cell__num em { color: var(--accent); font-style: normal; }
+    .stat-cell__label { font-size: .72rem; color: rgba(255,255,255,.32); margin-top: 6px; letter-spacing: .04em; line-height: 1.5; }
+
+    /* ── Prose ───────────────────────────────── */
+    .prose { display: grid; gap: 12px; }
+    .prose p { font-size: .98rem; color: var(--muted); line-height: 1.75; }
+    .prose p.strong { color: var(--ink); font-weight: 600; }
+    .prose p.quote {
+      font-style: italic; font-size: 1.08rem;
+      color: var(--ink-2); border-left: 3px solid var(--accent);
+      padding-left: 16px; line-height: 1.65;
+    }
+    .prose.w p { color: rgba(255,255,255,.48); }
+    .prose.w p.strong { color: rgba(255,255,255,.88); }
+
+    /* ── Block quote ─────────────────────────── */
+    .bq {
+      border-left: 4px solid var(--accent);
+      padding: 20px 24px;
+      background: rgba(184,84,10,.06);
+      border-radius: 0 6px 6px 0;
+    }
+    .bq p { font-size: 1.12rem; font-weight: 600; color: var(--ink); line-height: 1.55; font-style: italic; }
+
+    /* ── Grids ───────────────────────────────── */
+    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .g3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+    .g4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+
+    /* ── Cards ───────────────────────────────── */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-p { padding: 28px 30px; }
+    .card-ink {
+      background: var(--ink);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 8px;
+    }
+
+    /* ── Loop steps ──────────────────────────── */
+    .loop-step {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 8px; padding: 26px 22px;
+      text-align: left;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+    }
+    .loop-step-num {
+      font-size: .7rem; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .loop-step h3 { font-size: 1rem; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+    .loop-step p  { font-size: .88rem; color: var(--muted); line-height: 1.6; }
+    .loop-connector {
+      display: flex; align-items: center; justify-content: center;
+      position: absolute; right: -13px; top: 50%;
+      transform: translateY(-50%); z-index: 2;
+    }
+    .loop-connector svg { display: block; }
+    .loop-step:last-child .loop-connector { display: none; }
+
+    /* ── Check rows ──────────────────────────── */
+    .ck-list { display: grid; }
+    .ck-row {
+      display: flex; gap: 12px; align-items: flex-start;
+      padding: 12px 0; border-top: 1px solid var(--border);
+    }
+    .ck-row:first-child { border-top: none; padding-top: 0; }
+    .ck-row.dark { border-top-color: rgba(255,255,255,.07); }
+    .ck-mark {
+      width: 20px; height: 20px; border-radius: 50%;
+      flex: 0 0 auto; margin-top: 3px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .68rem; font-weight: 800; color: #fff;
+    }
+    .ck-ok { background: var(--ok); }
+    .ck-no { background: var(--no); }
+    .ck-text { font-size: .93rem; color: var(--ink-2); line-height: 1.6; }
+    .ck-text.w { color: rgba(255,255,255,.58); }
+
+    /* ── Method cards ────────────────────────── */
+    .mc {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 8px; padding: 28px;
+      box-shadow: var(--shadow-sm); position: relative;
+    }
+    .mc-num {
+      font-size: .7rem; font-weight: 700;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 14px; display: block;
+    }
+    .mc h3 { font-size: 1.08rem; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+    .mc p  { font-size: .9rem; color: var(--muted); line-height: 1.65; }
+    .mc-divider { width: 32px; height: 2px; background: var(--accent); margin-bottom: 16px; }
+
+    /* ── GALLERY ─────────────────────────────── */
+    .gallery {
+      columns: 3;
+      column-gap: 16px;
+    }
+    .gallery-item {
+      break-inside: avoid;
+      margin-bottom: 16px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      cursor: pointer;
+    }
+    .gallery-item img { width: 100%; display: block; transition: transform .35s ease; }
+    .gallery-item:hover img { transform: scale(1.03); }
+    .gallery-item-overlay {
+      position: absolute; inset: 0;
+      background: rgba(24,20,13,.0);
+      transition: background .28s ease;
+    }
+    .gallery-item:hover .gallery-item-overlay { background: rgba(24,20,13,.12); }
+
+    /* Lightbox */
+    .lb {
+      position: fixed; inset: 0; z-index: 999;
+      background: rgba(10,8,5,.92);
+      display: none; align-items: center; justify-content: center;
+      padding: 24px;
+    }
+    .lb.open { display: flex; }
+    .lb-img {
+      max-width: 90vw; max-height: 90vh;
+      border-radius: 8px; box-shadow: 0 28px 64px rgba(0,0,0,.5);
+    }
+    .lb-close {
+      position: absolute; top: 20px; right: 24px;
+      color: rgba(255,255,255,.6); font-size: 1.6rem;
+      cursor: pointer; line-height: 1; background: none; border: none;
+      font-family: inherit;
+    }
+    .lb-close:hover { color: #fff; }
+
+    /* ── Author block ────────────────────────── */
+    .author-grid { display: grid; grid-template-columns: 280px 1fr; gap: 56px; align-items: start; }
+    .author-photos { display: grid; gap: 12px; }
+    .author-photos img {
+      border-radius: 6px; width: 100%; object-fit: cover;
+      border: 1px solid rgba(255,255,255,.1);
+      box-shadow: 0 18px 44px rgba(0,0,0,.4);
+    }
+    .author-photos img:first-child { height: 300px; object-position: center top; }
+    .author-photos img:last-child  { height: 190px; }
+
+    /* ── Not-for ─────────────────────────────── */
+    .nf-card {
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 8px; padding: 28px;
+      background: rgba(255,255,255,.03);
+    }
+    .nf-card--bad {
+      border-color: rgba(155,35,53,.25);
+      background: rgba(139,26,46,.08);
+    }
+    .nf-card h3 { font-size: .95rem; font-weight: 700; color: #fff; margin-bottom: 16px; letter-spacing: .02em; }
+
+    /* ── Deliverable ─────────────────────────── */
+    .dl-row {
+      display: flex; gap: 12px; align-items: flex-start;
+      padding: 12px 0; border-top: 1px solid rgba(255,255,255,.06);
+    }
+    .dl-row:first-child { border-top: none; padding-top: 0; }
+    .dl-text { font-size: .93rem; color: rgba(255,255,255,.55); line-height: 1.6; }
+
+    /* ── Chips ───────────────────────────────── */
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      font-size: .72rem; padding: 5px 11px; border-radius: 4px;
+      border: 1px solid rgba(255,255,255,.1); color: rgba(255,255,255,.4);
+    }
+    .chip-light {
+      font-size: .72rem; padding: 5px 11px; border-radius: 4px;
+      border: 1px solid var(--border); color: var(--muted);
+    }
+
+    /* ── FAQ ─────────────────────────────────── */
+    .faq-list { display: grid; gap: 8px; }
+    details.faq-item {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 6px; overflow: hidden;
+    }
+    details.faq-item summary {
+      cursor: pointer; padding: 18px 20px;
+      font-weight: 600; font-size: .95rem; color: var(--ink);
+      list-style: none; display: flex;
+      justify-content: space-between; align-items: center; gap: 14px;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after {
+      content: "+"; font-size: 1.15rem;
+      color: var(--accent); font-weight: 700; flex: 0 0 auto;
+    }
+    details.faq-item[open] > summary {
+      border-bottom: 1px solid var(--border);
+    }
+    details.faq-item[open] summary::after { content: "−"; }
+    .faq-body { padding: 18px 20px; display: grid; gap: 10px; }
+    .faq-body p { color: var(--muted); font-size: .93rem; line-height: 1.7; }
+
+    /* ── Final CTA ───────────────────────────── */
+    .cta-box {
+      background: var(--ink); border-radius: 8px;
+      padding: 72px 64px; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .cta-box::before {
+      content: "";
+      position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+      background: var(--accent);
+    }
+    .cta-box h2 {
+      font-size: clamp(2.2rem, 3.5vw, 3.4rem);
+      font-weight: 900; color: #fff; line-height: 1.12;
+      letter-spacing: -.01em;
+    }
+    .cta-box > p { color: rgba(255,255,255,.45); font-size: 1rem; margin-top: 12px; max-width: 60ch; margin-left: auto; margin-right: auto; }
+    .cta-emphasis { color: var(--accent) !important; font-weight: 700; font-size: 1.1rem !important; }
+    .cta-btn-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+
+    /* ── Footer ──────────────────────────────── */
+    .footer { background: #0D0B07; padding: 28px 0 44px; border-top: 1px solid rgba(255,255,255,.05); }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .footer-brand { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.5); display: flex; align-items: center; gap: 10px; }
+    .footer-accent { width: 20px; height: 1px; background: var(--accent); }
+    .footer-copy   { font-size: .76rem; color: rgba(255,255,255,.22); }
+
+    /* ── Reveal ──────────────────────────────── */
+    .rv { opacity: 0; transform: translateY(18px); transition: opacity .5s ease, transform .5s ease; }
+    .rv.in { opacity: 1; transform: none; }
+
+    /* ── Responsive ──────────────────────────── */
+    @media (max-width: 1000px) {
+      .hero-grid, .author-grid, .g2, .g3, .g4 { grid-template-columns: 1fr; }
+      .hero-left { padding: 56px 0; border-right: none; }
+      .hero-right { height: 400px; }
+      .loop-connector { display: none; }
+      .gallery { columns: 2; }
+      .cta-box { padding: 44px 28px; }
+      .sec { padding: 72px 0; }
+      .stat-cell { padding: 20px 28px; }
+      .author-photos img:first-child { height: 240px; }
+      .author-grid { gap: 36px; }
+    }
+    @media (max-width: 600px) {
+      .gallery { columns: 1; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ─────────────────────────────────── -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <div class="nav-brand">
+      <span class="nav-rule"></span>
+      THE RECOVERING NICE GUY
+    </div>
+    <div class="nav-right">
+      <span class="nav-label">By Kieren Brown</span>
+      <a href="#buy" class="nav-cta">Get The Book</a>
+    </div>
+  </div>
+</header>
+
+
+<!-- ── HERO ────────────────────────────────── -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+
+      <!-- Left copy -->
+      <div class="hero-left rv">
+        <div class="hero-kicker">
+          <span class="hero-kicker-line"></span>
+          <span class="label label-white">A book by Kieren Brown</span>
+        </div>
+        <h1>DATING ADVICE IS WHY INTELLIGENT MEN STAY SINGLE</h1>
+        <div class="hero-body">
+          <p>Not because it doesn't work.</p>
+          <p>Because for many men… it's a substitute for becoming the man they need to be.</p>
+          <p class="em">IF THAT ANNOYS YOU, GOOD.</p>
+        </div>
+        <div class="hero-callout">
+          <p>It annoyed me too. Because I built my entire life around giving dating advice. I spent years studying attraction. Teaching it. Obsessing over it. Believing that if a man simply knew enough… he'd eventually become confident.</p>
+          <p style="margin-top:10px;"><strong>I was wrong.</strong></p>
+        </div>
+        <div class="hero-ctas">
+          <a href="#buy" class="btn btn-primary">Yes! Rush Me A Copy</a>
+          <a href="#inside" class="btn btn-ghost-w">See What's Inside</a>
+        </div>
+        <div class="hero-meta">
+          <p><strong>Instant digital delivery</strong> — Phone, tablet, or desktop. Start within minutes.</p>
+        </div>
+      </div>
+
+      <!-- Right photo -->
+      <div class="hero-right rv">
+        <img src="assets/author1.png" alt="Kieren Brown" />
+        <div class="hero-right-veil"></div>
+        <div class="hero-badge hero-badge--bl">
+          <strong>"I feel unstoppable now. Thanks to you my man."</strong>
+          <p>Real message from a reader — after applying the method</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Stat strip -->
+  <div class="stat-strip">
+    <div class="stat-strip-inner">
+      <div class="stat-cell">
+        <div class="stat-cell__num">57<em>%</em></div>
+        <div class="stat-cell__label">of men say they run out of things to say on dates</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-cell__num">3<em>x</em></div>
+        <div class="stat-cell__label">more dating content consumed per year vs. a decade ago</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-cell__num">82<em>%</em></div>
+        <div class="stat-cell__label">of women say confidence matters more than looks</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-cell__num">0</div>
+        <div class="stat-cell__label">scripts or magic lines inside this book</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── THE PROBLEM ──────────────────────────── -->
+<section class="sec sec-cream">
+  <div class="wrap-narrow">
+    <div class="rv" style="margin-bottom:12px;">
+      <span class="label label-amber">The Problem</span>
+      <div class="rule-accent" style="margin-top:10px;"></div>
+    </div>
+
+    <div class="g2 rv" style="align-items:start; margin-bottom:40px; gap:40px;">
+      <div class="prose">
+        <p>Think about the man who watches one dating video. He learns something. That's useful.</p>
+        <p>Now think about the man who's watched five hundred. Who should be more successful? The second man.</p>
+        <p class="strong">Usually he isn't. In fact — he's often worse.</p>
+        <p>He knows what confidence looks like… but can't access it. He knows what to text… but stares at the keyboard. He knows what to say… yet says nothing.</p>
+        <p>He understands attraction intellectually… while another man who knows almost nothing effortlessly creates it.</p>
+      </div>
+      <div>
+        <div class="gallery-item rv">
+          <img src="assets/msg1.png" alt="Real student result" />
+          <div class="gallery-item-overlay"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bq rv" style="margin-bottom:36px;">
+      <p>Because confidence isn't information. Confidence is permission. The permission to act before certainty arrives.</p>
+    </div>
+
+    <div class="prose rv">
+      <p>Dating advice slowly steals that permission. Every new opinion creates another voice in your head.</p>
+      <p class="quote">Should I tease here? Should I wait? Should I text tomorrow? Am I too interested? Not interested enough?</p>
+      <p>Eventually… you're no longer talking to a woman. You're trying to satisfy twenty dating coaches sitting inside your mind.</p>
+      <p class="strong">You call it overthinking. I call it the Information Paralysis Loop.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── THE LOOP ─────────────────────────────── -->
+<section class="sec sec-white">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="label label-amber">Here's How It Works</span>
+      <h2 style="margin-top:10px;">The Information Paralysis Loop</h2>
+      <p class="sh-desc">Round. And round. And round. Until one day you realise you've spent years learning confidence without ever becoming confident.</p>
+    </div>
+
+    <div class="g4 rv">
+      <div class="loop-step">
+        <div class="loop-connector">
+          <svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="12" fill="#F6F2EB" stroke="#DDD7CC"/><path d="M10 13h6m-3-3 3 3-3 3" stroke="#B8540A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        </div>
+        <div class="loop-step-num">Step 01</div>
+        <div class="mc-divider"></div>
+        <h3>Consume Advice</h3>
+        <p>More videos, books, posts. You absorb content looking for the missing piece that will finally fix everything.</p>
+      </div>
+      <div class="loop-step">
+        <div class="loop-connector">
+          <svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="12" fill="#F6F2EB" stroke="#DDD7CC"/><path d="M10 13h6m-3-3 3 3-3 3" stroke="#B8540A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        </div>
+        <div class="loop-step-num">Step 02</div>
+        <div class="mc-divider"></div>
+        <h3>Become Self-Conscious</h3>
+        <p>Every new opinion adds another internal voice. Conversations become a performance instead of a connection.</p>
+      </div>
+      <div class="loop-step">
+        <div class="loop-connector">
+          <svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="12" fill="#F6F2EB" stroke="#DDD7CC"/><path d="M10 13h6m-3-3 3 3-3 3" stroke="#B8540A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        </div>
+        <div class="loop-step-num">Step 03</div>
+        <div class="mc-divider"></div>
+        <h3>Results Decline</h3>
+        <p>Less natural. More hesitation. Attraction disappears. Results deteriorate precisely because of your effort.</p>
+      </div>
+      <div class="loop-step">
+        <div class="loop-step-num">Step 04</div>
+        <div class="mc-divider"></div>
+        <h3>Consume Even More</h3>
+        <p>So you go back and consume more advice — to fix the very problem that advice created in the first place.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── AUTHOR STORY ──────────────────────────── -->
+<section class="sec sec-ink">
+  <div class="wrap">
+    <div class="author-grid rv">
+
+      <div class="author-photos">
+        <img src="assets/author2.png" alt="Kieren Brown" />
+        <img src="assets/author3.png" alt="Kieren Brown" />
+      </div>
+
+      <div>
+        <span class="label label-white">About The Author</span>
+        <h2 style="color:#fff; font-size:clamp(1.8rem,2.8vw,2.8rem); margin-top:12px; margin-bottom:28px;">That was me.</h2>
+        <div class="prose w">
+          <p>My name is Kieren Brown. I spent years inside the dating industry. I coached men. Studied attraction obsessively.</p>
+          <p>I could explain attraction. I could analyse attraction. I could teach attraction.</p>
+          <p>Yet somewhere along the way… I'd stopped experiencing it. I wasn't present. I was performing.</p>
+          <p class="strong">That frightened me. Because if someone whose career was dating advice could fall into that trap… how many other men already had?</p>
+        </div>
+
+        <hr class="rule rule-dark" />
+
+        <div class="prose w">
+          <p>So I stopped asking — "What's the best technique?"</p>
+          <p>I started asking — "What do naturally attractive men never have to think about?"</p>
+          <p class="strong">That question changed everything.</p>
+          <p>Because naturally attractive men aren't constantly managing themselves. They're expressing themselves. Their confidence isn't built from information. It's built from repeated acts of courage.</p>
+          <p>One conversation. One rejection. One flirtation. One uncomfortable moment at a time.</p>
+          <p>Since then I've interviewed hundreds of women, challenged my own beliefs, and rebuilt my philosophy from the ground up. This book is the result. Not another collection of tactics. A different way of thinking.</p>
+        </div>
+
+        <div style="margin-top:32px;">
+          <a href="#buy" class="btn btn-primary">Yes! Rush Me A Copy</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ── SOCIAL PROOF GALLERY ──────────────────── -->
+<section class="sec sec-cream-2">
+  <div class="wrap">
+    <div class="sh center rv">
+      <span class="label label-burg">Real Results</span>
+      <h2 style="margin-top:10px;">Men Who Applied The Method</h2>
+      <p class="sh-desc">Real, unedited messages. These are the men who stopped performing and started living.</p>
+    </div>
+
+    <div class="gallery rv">
+      <div class="gallery-item" onclick="openLb('assets/author2.png')">
+        <img src="assets/author2.png" alt="Kieren Brown" />
+        <div class="gallery-item-overlay"></div>
+      </div>
+      <div class="gallery-item" onclick="openLb('assets/msg2.png')">
+        <img src="assets/msg2.png" alt="Student result" />
+        <div class="gallery-item-overlay"></div>
+      </div>
+      <div class="gallery-item" onclick="openLb('assets/msg4.png')">
+        <img src="assets/msg4.png" alt="Student result" />
+        <div class="gallery-item-overlay"></div>
+      </div>
+      <div class="gallery-item" onclick="openLb('assets/couple.png')">
+        <img src="assets/couple.png" alt="Real result" />
+        <div class="gallery-item-overlay"></div>
+      </div>
+      <div class="gallery-item" onclick="openLb('assets/msg3.png')">
+        <img src="assets/msg3.png" alt="Student result" />
+        <div class="gallery-item-overlay"></div>
+      </div>
+      <div class="gallery-item" onclick="openLb('assets/msg5.png')">
+        <img src="assets/msg5.png" alt="Student result" />
+        <div class="gallery-item-overlay"></div>
+      </div>
+      <div class="gallery-item" onclick="openLb('assets/msg6.png')">
+        <img src="assets/msg6.png" alt="Student result" />
+        <div class="gallery-item-overlay"></div>
+      </div>
+      <div class="gallery-item" onclick="openLb('assets/author3.png')">
+        <img src="assets/author3.png" alt="Kieren Brown" />
+        <div class="gallery-item-overlay"></div>
+      </div>
+      <div class="gallery-item" onclick="openLb('assets/msg7.png')">
+        <img src="assets/msg7.png" alt="Student result" />
+        <div class="gallery-item-overlay"></div>
+      </div>
+      <div class="gallery-item" onclick="openLb('assets/msg8.png')">
+        <img src="assets/msg8.png" alt="Student result" />
+        <div class="gallery-item-overlay"></div>
+      </div>
+      <div class="gallery-item" onclick="openLb('assets/msg1.png')">
+        <img src="assets/msg1.png" alt="Student result" />
+        <div class="gallery-item-overlay"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lb" id="lb" onclick="closeLb()">
+  <button class="lb-close" onclick="closeLb()">&#x2715;</button>
+  <img class="lb-img" id="lb-img" src="" alt="" />
+</div>
+
+
+<!-- ── INSIDE THE BOOK ───────────────────────── -->
+<section class="sec sec-white" id="inside">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="label label-amber">Inside The Book</span>
+      <h2 style="margin-top:10px;">The Confidence Embodiment Method</h2>
+      <p class="sh-desc">Not getting women. Getting yourself back. Replacing performance with presence. Replacing analysis with action.</p>
+    </div>
+
+    <div class="g3 rv" style="margin-bottom:52px;">
+      <div class="mc">
+        <span class="mc-num">Chapter 01</span>
+        <div class="mc-divider"></div>
+        <h3>Reframe Confidence</h3>
+        <p>Why more knowledge often creates less confidence — and why your nervous system matters more than your words.</p>
+      </div>
+      <div class="mc">
+        <span class="mc-num">Chapter 02</span>
+        <div class="mc-divider"></div>
+        <h3>Train Expression</h3>
+        <p>Why authenticity can't be memorised — and how repeated acts of courage permanently replace the need for scripts.</p>
+      </div>
+      <div class="mc">
+        <span class="mc-num">Chapter 03</span>
+        <div class="mc-divider"></div>
+        <h3>Build Self-Trust</h3>
+        <p>The Confidence Embodiment Method — a framework for becoming the kind of man who no longer needs constant advice.</p>
+      </div>
+    </div>
+
+    <div class="g2 rv" style="align-items:start;">
+      <div>
+        <div class="bq" style="margin-bottom:28px;">
+          <p>This isn't another dating book. It's the book you read when you realise another dating book isn't going to save you.</p>
+        </div>
+        <p class="label label-amber" style="margin-bottom:16px; display:block;">Inside you'll discover</p>
+        <div class="ck-list">
+          <div class="ck-row"><span class="ck-mark ck-ok">&#10003;</span><span class="ck-text">Why more knowledge often creates less confidence.</span></div>
+          <div class="ck-row"><span class="ck-mark ck-ok">&#10003;</span><span class="ck-text">Why your nervous system matters more than your words.</span></div>
+          <div class="ck-row"><span class="ck-mark ck-ok">&#10003;</span><span class="ck-text">Why authenticity can't be memorised.</span></div>
+          <div class="ck-row"><span class="ck-mark ck-ok">&#10003;</span><span class="ck-text">Why most dating advice accidentally creates dependence.</span></div>
+          <div class="ck-row"><span class="ck-mark ck-ok">&#10003;</span><span class="ck-text">The Confidence Embodiment Method — a framework for becoming the kind of man who no longer needs constant advice.</span></div>
+        </div>
+      </div>
+
+      <div class="card card-p">
+        <p class="label label-burg" style="margin-bottom:16px; display:block;">IS THIS YOU?</p>
+        <div class="ck-list">
+          <div class="ck-row"><span class="ck-mark ck-ok">&#10003;</span><span class="ck-text">You know more about attraction than most men.</span></div>
+          <div class="ck-row"><span class="ck-mark ck-ok">&#10003;</span><span class="ck-text">You've watched countless videos. Read the books. Saved the posts.</span></div>
+          <div class="ck-row"><span class="ck-mark ck-ok">&#10003;</span><span class="ck-text">Yet beautiful women still make you second-guess yourself.</span></div>
+          <div class="ck-row"><span class="ck-mark ck-ok">&#10003;</span><span class="ck-text">You replay conversations. You overanalyse texts.</span></div>
+          <div class="ck-row"><span class="ck-mark ck-ok">&#10003;</span><span class="ck-text">Deep down… you're exhausted. Not because dating is hard — because thinking about it has become hard.</span></div>
+        </div>
+        <p style="color:var(--muted); font-size:.9rem; margin-top:18px;">I didn't write this book to teach you another technique. I wrote it to free you from needing techniques.</p>
+        <div style="margin-top:22px;">
+          <a href="#buy" class="btn btn-primary">Yes! Rush Me A Copy</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── RIGHT FOR YOU ─────────────────────────── -->
+<section class="sec sec-ink">
+  <div class="wrap">
+    <div class="sh center rv">
+      <span class="label label-white">Is This Right For You?</span>
+      <h2 class="w" style="margin-top:10px;">WHEN THIS BOOK SUCCEEDS…</h2>
+      <p class="sh-desc w">You won't need me anymore. That's the point. The goal was never to become dependent on another dating coach. The goal was to become the man who trusts himself.</p>
+    </div>
+
+    <div class="g2 rv">
+      <div class="nf-card">
+        <h3>This IS for you</h3>
+        <div class="ck-list">
+          <div class="ck-row dark"><span class="ck-mark ck-ok">&#10003;</span><span class="ck-text w">Men tired of being their own research project.</span></div>
+          <div class="ck-row dark"><span class="ck-mark ck-ok">&#10003;</span><span class="ck-text w">Men who want to stop performing confidence and start embodying it.</span></div>
+          <div class="ck-row dark"><span class="ck-mark ck-ok">&#10003;</span><span class="ck-text w">Men ready to finally connect with incredible women.</span></div>
+        </div>
+      </div>
+      <div class="nf-card nf-card--bad">
+        <h3>This is NOT for men who:</h3>
+        <div class="ck-list">
+          <div class="ck-row" style="border-top-color:rgba(155,35,53,.2);"><span class="ck-mark ck-no">&#10005;</span><span class="ck-text w">Want magic lines. There aren't any.</span></div>
+          <div class="ck-row" style="border-top-color:rgba(155,35,53,.2);"><span class="ck-mark ck-no">&#10005;</span><span class="ck-text w">Think women are broken or the game is rigged.</span></div>
+          <div class="ck-row" style="border-top-color:rgba(155,35,53,.2);"><span class="ck-mark ck-no">&#10005;</span><span class="ck-text w">Want to dodge doing inner work.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="rule rule-dark" style="margin:52px 0 40px;" />
+
+    <div class="g3 rv">
+      <div style="text-align:center;">
+        <div class="stat-cell__num" style="font-size:2.6rem;">500<em style="color:var(--accent); font-style:normal;">+</em></div>
+        <div class="stat-cell__label" style="margin-top:6px;">Women interviewed during research</div>
+      </div>
+      <div style="text-align:center;">
+        <div class="stat-cell__num" style="font-size:2.6rem;">0</div>
+        <div class="stat-cell__label" style="margin-top:6px;">Magic lines or manipulation tactics</div>
+      </div>
+      <div style="text-align:center;">
+        <div class="stat-cell__num" style="font-size:2.6rem;">100<em style="color:var(--accent); font-style:normal;">%</em></div>
+        <div class="stat-cell__label" style="margin-top:6px;">Digital — any device, instant access</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── DELIVERABLES ──────────────────────────── -->
+<section class="sec sec-cream">
+  <div class="wrap">
+    <div class="g2 rv" style="align-items:start;">
+      <div class="card-ink" style="padding:36px;">
+        <p class="label label-white" style="margin-bottom:20px; display:block;">INSIDE THE RECOVERING NICE GUY</p>
+        <p style="color:rgba(255,255,255,.4); font-size:.9rem; margin-bottom:24px;">You'll get instant access to the complete digital book.</p>
+        <p style="color:#fff; font-weight:700; font-size:.9rem; margin-bottom:14px; letter-spacing:.06em; text-transform:uppercase;">Inside You'll Learn:</p>
+        <div>
+          <div class="dl-row"><span class="ck-mark ck-ok" style="flex:0 0 auto;">&#10003;</span><span class="dl-text">The Confidence Embodiment Method.</span></div>
+          <div class="dl-row"><span class="ck-mark ck-ok" style="flex:0 0 auto;">&#10003;</span><span class="dl-text">Why more dating advice often creates less confidence.</span></div>
+          <div class="dl-row"><span class="ck-mark ck-ok" style="flex:0 0 auto;">&#10003;</span><span class="dl-text">Why confidence is a nervous system issue, not an information issue.</span></div>
+          <div class="dl-row"><span class="ck-mark ck-ok" style="flex:0 0 auto;">&#10003;</span><span class="dl-text">How to escape the Information Paralysis Loop.</span></div>
+          <div class="dl-row"><span class="ck-mark ck-ok" style="flex:0 0 auto;">&#10003;</span><span class="dl-text">How to be the man who naturally creates attraction with women.</span></div>
+        </div>
+        <hr class="rule rule-dark" />
+        <div class="chips" style="margin-bottom:28px;">
+          <span class="chip">Read on your phone</span>
+          <span class="chip">Read on your tablet</span>
+          <span class="chip">Read on your computer</span>
+          <span class="chip">Lifetime access</span>
+          <span class="chip">Delivered instantly</span>
+        </div>
+        <a href="#buy" class="btn btn-primary">Yes! I Rush Me A Copy</a>
+      </div>
+
+      <div style="display:grid; gap:16px;">
+        <div class="gallery-item" onclick="openLb('assets/msg4.png')">
+          <img src="assets/msg4.png" alt="Student result" />
+          <div class="gallery-item-overlay"></div>
+        </div>
+        <div class="gallery-item" onclick="openLb('assets/msg8.png')">
+          <img src="assets/msg8.png" alt="Student result" />
+          <div class="gallery-item-overlay"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── FAQs ──────────────────────────────────── -->
+<section class="sec sec-white">
+  <div class="wrap">
+    <div class="sh center rv">
+      <span class="label label-amber">FAQs</span>
+      <h2 style="margin-top:10px;">Questions Men Ask Before Buying</h2>
+    </div>
+
+    <div class="faq-list rv">
+      <details class="faq-item" open>
+        <summary>Q1 — Is this just another dating book with more techniques and openers?</summary>
+        <div class="faq-body">
+          <p>No. This book explains why collecting techniques has been keeping you stuck. The Confidence Embodiment Method isn't a vault of lines — it's a rewiring.</p>
+          <p>We're not giving you more techniques. We're changing who you are so what you naturally say and do works like never before.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Q2 — I've tried lots of things and nothing's worked. Why is this different?</summary>
+        <div class="faq-body">
+          <p>Because every path you took before was built on the wrong foundation. The routines worked until the script ran out. The stoicism protected your pride and killed your intimacy. The nice-guy approach got you liked but never desired. The research gave you insight but no reps.</p>
+          <p>Each of those failed because they were attacking the wrong problem. This book works at the identity level first. Everything else follows from that.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Q3 — I've read similar ideas before. Why am I still stuck?</summary>
+        <div class="faq-body">
+          <p>That's exactly the problem the book is about. Understanding something and having a nervous system that can act on it are completely different things.</p>
+          <p>You can read every book ever written about boxing and your hands will still shake the first time someone tries to hit you. The only way through is reps. The framework flips the ratio from consuming to acting — the only thing that actually moves the needle.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Q4 — Will this work if I'm older or less experienced?</summary>
+        <div class="faq-body">
+          <p>Yes. This works like a gym. If you follow the programme and show up consistently, you change. Not maybe. You change. The amount varies by starting point, but nobody who does the work stays put.</p>
+          <p>The men who don't get results are those who overthink and talk themselves out of taking action. Age and experience level aren't the variable. Action is.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── FINAL CTA ─────────────────────────────── -->
+<section class="sec sec-cream-2" id="buy">
+  <div class="wrap">
+    <div class="cta-box rv">
+      <p class="label label-white" style="margin-bottom:20px; display:block;">One Final Thing</p>
+      <h2>BECOME THE MAN WOMEN NATURALLY CRAVE</h2>
+      <p>You've probably spent years searching for the next answer. The next video. The next line. The next technique. Always believing the next piece of information would finally make you confident.</p>
+      <p>But confidence was never hiding inside another book. It was waiting on the other side of action.</p>
+      <p>This book won't give you another mask to wear. It will help you stop needing one.</p>
+      <p class="cta-emphasis">Stop collecting confidence. Start being confident.</p>
+      <div class="cta-btn-row">
+        <a href="#" class="btn btn-primary" style="font-size:1.05rem; padding:16px 36px;">Yes! I Rush Me A Copy</a>
+      </div>
+      <div class="chips" style="justify-content:center; margin-top:22px;">
+        <span class="chip">Delivered instantly</span>
+        <span class="chip">Read on your phone</span>
+        <span class="chip">Read on your tablet</span>
+        <span class="chip">Read on your computer</span>
+        <span class="chip">Lifetime access</span>
+        <span class="chip">Start reading within minutes</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── FOOTER ─────────────────────────────────── -->
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="footer-accent"></span>
+      THE RECOVERING NICE GUY
+    </div>
+    <div class="footer-copy">© Copyright 2026 'The Recovering Nice Guy'. All rights reserved.</div>
+  </div>
+</footer>
+
+
+<script>
+  /* Scroll reveal */
+  (function () {
+    const nodes = document.querySelectorAll('.rv');
+    if (!('IntersectionObserver' in window)) { nodes.forEach(n => n.classList.add('in')); return; }
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
+    }, { threshold: 0.06, rootMargin: '0px 0px -3% 0px' });
+    nodes.forEach(n => obs.observe(n));
+  })();
+
+  /* Lightbox */
+  function openLb(src) {
+    document.getElementById('lb-img').src = src;
+    document.getElementById('lb').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLb() {
+    document.getElementById('lb').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+</script>
+</body>
+</html>
